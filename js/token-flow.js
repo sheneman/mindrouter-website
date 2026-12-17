@@ -113,6 +113,10 @@
 
     // --- Simulated throughput ---
     let currentTPS = 0;
+    // The particle visuals were tuned for ~1.4k tok/s; scale the displayed rate
+    // down for them so the animation keeps the same density and speed.
+    const VISUAL_SCALE = 125;
+    function visualLogTPS() { return currentTPS > 0 ? Math.log10(1 + currentTPS / VISUAL_SCALE) : 0; }
     let displayTPS = 0;
     let currentRPM = 0;
     let currentActive = 0;
@@ -120,21 +124,23 @@
 
     function simulateThroughput() {
         simTime += 1;
-        // Base sine wave (~800-2000 tok/s)
-        const base = 1400 + Math.sin(simTime * 0.05) * 600;
+        // Base sine wave (~170k-230k tok/s)
+        const base = 200000 + Math.sin(simTime * 0.05) * 30000;
         // Secondary oscillation
-        const secondary = Math.sin(simTime * 0.13) * 300;
+        const secondary = Math.sin(simTime * 0.13) * 10000;
         // Noise
-        const noise = (Math.random() - 0.5) * 400;
+        const noise = (Math.random() - 0.5) * 8000;
         // Occasional bursts
-        const burst = Math.random() < 0.03 ? Math.random() * 2000 : 0;
+        const burst = Math.random() < 0.03 ? Math.random() * 15000 : 0;
 
-        currentTPS = Math.max(50, base + secondary + noise + burst);
-        currentRPM = Math.round(currentTPS * 0.08 + Math.random() * 5);
-        currentActive = Math.round(3 + Math.random() * 8 + (burst > 0 ? 5 : 0));
+        // Held to the 150k-250k tok/s band
+        currentTPS = Math.min(250000, Math.max(150000, base + secondary + noise + burst));
+        currentRPM = Math.round(currentTPS * 0.08 + Math.random() * 50);
+        // ~50 tok/s per active stream
+        currentActive = Math.round(currentTPS / 50 + (Math.random() - 0.5) * 200 + (burst > 0 ? 150 : 0));
 
         if (srEl) {
-            srEl.textContent = Math.round(currentTPS) + ' tokens per second, ' + currentRPM + ' recent requests, ' + currentActive + ' active';
+            srEl.textContent = Math.round(currentTPS).toLocaleString() + ' tokens per second, ' + currentRPM.toLocaleString() + ' requests per minute, ' + currentActive.toLocaleString() + ' active';
         }
     }
 
@@ -161,7 +167,7 @@
             : node.type === 'input'
                 ? { r: 72, g: 202, b: 228 }
                 : { r: 130, g: 170, b: 255 };
-        const logTPS = currentTPS > 0 ? Math.log10(1 + currentTPS) : 0;
+        const logTPS = visualLogTPS();
         const intensity = node.type === 'hub'
             ? 0.12 + Math.min(logTPS * 0.2, 0.75)
             : 0.08 + Math.min(logTPS * 0.12, 0.45);
@@ -243,18 +249,18 @@
         // Smooth TPS display
         displayTPS += (currentTPS - displayTPS) * 0.08;
         tpsEl.textContent = displayTPS < 1 ? displayTPS.toFixed(1) : Math.round(displayTPS).toLocaleString();
-        rpmEl.textContent = currentRPM;
-        activeEl.textContent = currentActive;
+        rpmEl.textContent = currentRPM.toLocaleString();
+        activeEl.textContent = currentActive.toLocaleString();
 
         idleEl.style.display = (currentTPS < 0.1 && currentActive === 0) ? 'block' : 'none';
 
         // Spawn rate: log-scaled
-        const spawnRate = 0.12 + (currentTPS > 0 ? Math.log10(1 + currentTPS) * 12 : 0);
+        const spawnRate = 0.12 + visualLogTPS() * 12;
         const spawnCount = Math.max(0, Math.floor(spawnRate * dt / 1000 + Math.random()));
         for (let i = 0; i < spawnCount; i++) spawnParticle();
 
         // Speed: log-scaled
-        const speedMultiplier = 0.7 + (currentTPS > 0 ? Math.log10(1 + currentTPS) * 1.5 : 0);
+        const speedMultiplier = 0.7 + visualLogTPS() * 1.5;
 
         // Clear & background
         ctx.clearRect(0, 0, W, H);
@@ -266,7 +272,7 @@
         ctx.fillRect(0, 0, W, H);
 
         // Edges
-        const edgeLogTPS = currentTPS > 0 ? Math.log10(1 + currentTPS) : 0;
+        const edgeLogTPS = visualLogTPS();
         const edgeAlpha = 0.25 + Math.min(edgeLogTPS * 0.15, 0.55);
         for (const edge of edges) drawEdge(edge, edgeAlpha);
 
@@ -327,7 +333,7 @@
 
     // --- Simulated total tokens counter ---
     // Seeded from the live UI cluster total; ticks upward with simulated traffic.
-    let totalTokens = 48628613612;
+    let totalTokens = 254183629417;
     const counterEl = document.getElementById('total-tokens-counter');
 
     function incrementTokens() {
