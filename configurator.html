@@ -78,9 +78,11 @@
                     Comparable equipment and models from other vendors and brands will work just as well.
                 </div>
             </div>
-            <span class="config-data-badge"><i class="bi bi-database-check"></i>
-                Pricing data updated <span id="dataDate">…</span> · USD street prices · estimates, not quotes
-            </span>
+            <div class="config-data-stamp">
+                <strong><i class="bi bi-calendar-check" aria-hidden="true"></i>
+                    Prices &amp; recommended hardware updated <time class="data-date">…</time></strong>
+                <span class="config-data-stamp-sub">USD street prices · estimates, not quotes</span>
+            </div>
             <p class="mt-3 mb-0" style="font-size:0.8rem;">
                 <i class="bi bi-box-seam"></i>
                 Sized down to a single DGX Spark? Our companion
@@ -157,6 +159,10 @@
                                 <div class="text-center">
                                     <div class="price-label">Estimated Hardware Cost</div>
                                     <div class="price-big" id="priceBig" aria-live="polite">—</div>
+                                    <div class="price-asof" id="priceAsOf">
+                                        <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                                        Prices &amp; hardware as of <time class="data-date" data-fmt="short">…</time>
+                                    </div>
                                     <div class="power-line mt-1" id="powerLine" aria-live="polite"></div>
                                     <div class="power-note" id="powerNote"></div>
                                 </div>
@@ -183,7 +189,7 @@
                                             at once and API traffic peaks at ~6× its weekly average. <strong>Power</strong> assumes each GPU
                                             averages ~50% of its maximum draw during inference serving (band shown: 40–65%), plus
                                             platform overhead. <strong>Prices</strong> are USD street-price ranges compiled from vendor and
-                                            reseller listings (see the data date above), plus a 3–10% integration allowance. Supermicro
+                                            reseller listings (last updated <time class="data-date">…</time>), plus a 3–10% integration allowance. Supermicro
                                             is used as the reference server vendor. Estimates only — not a quote.
                                         </div>
                                     </div>

@@ -83,6 +83,17 @@
     }
     function fmtRange(lo, hi, fmt) { return fmt(lo) + ' – ' + fmt(hi); }
 
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+        'August', 'September', 'October', 'November', 'December'];
+    // "2026-12-17" -> "December 17, 2026" ("Dec 17, 2026" when short). Parsed by hand:
+    // new Date('2026-12-17') is UTC midnight, which shows as Dec 16 west of UTC.
+    function fmtDataDate(iso, short) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+        const month = m && MONTHS[Number(m[2]) - 1];
+        if (!month) return iso || '';
+        return (short ? month.slice(0, 3) : month) + ' ' + Number(m[3]) + ', ' + m[1];
+    }
+
     // ------------------------------------------------------------------ //
     // Axis value <-> normalized t in [0,1]                               //
     // ------------------------------------------------------------------ //
@@ -546,6 +557,7 @@
     }
 
     function renderOutput() {
+        document.getElementById('priceAsOf').hidden = !result;
         if (!result) {
             document.getElementById('priceBig').textContent = '—';
             document.getElementById('tierBadge').textContent = 'No configuration found';
@@ -788,7 +800,7 @@
         if (!result) return 'No feasible configuration.';
         const c = result.chosen, p = c.platform, m = result.model;
         return [
-            'MindRouter Cluster Configurator — estimate (' + D.generated + ' pricing data)',
+            'MindRouter Cluster Configurator — estimate (prices & hardware as of ' + fmtDataDate(D.generated) + ')',
             '',
             'Workload: ' + Math.round(state.users) + ' users · ' + Math.round(state.chat) + ' concurrent chat · '
                 + fmtCount(state.api) + ' API req/wk · '
@@ -818,7 +830,11 @@
         if (state.modelIdx < 0) state.modelIdx = 0;
         AXES.find((a) => a.id === 'modelIdx').max = D.models.length - 1;
 
-        document.getElementById('dataDate').textContent = D.generated;
+        // Every "prices & hardware updated / as of" date on the page comes from pricing.json
+        document.querySelectorAll('time.data-date').forEach((t) => {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(D.generated)) t.dateTime = D.generated;
+            t.textContent = fmtDataDate(D.generated, t.dataset.fmt === 'short');
+        });
         buildRadar();
         buildInputs();
         buildPresets();

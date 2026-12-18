@@ -52,7 +52,9 @@ Rules:
 - Prices are street-price **ranges** [low, high], USD. Widen the range rather than
   guessing a point price. If you cannot verify a number, leave it unchanged.
 - Update `generated` to today's date (YYYY-MM-DD) and `generated_by` to a short
-  description of the refresh method.
+  description of the refresh method. The configurator shows `generated` to visitors
+  as "Prices & recommended hardware updated <Month D, YYYY>" (and "as of" under
+  the price), so keep exactly the YYYY-MM-DD format.
 - Validate the result parses: `python3 -c "import json;json.load(open('data/pricing.json'))"`.
 - Sanity-check the configurator still behaves: serve the site
   (`python -m http.server 8080`) and confirm `configurator.html` loads without console

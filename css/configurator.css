@@ -88,16 +88,33 @@
 }
 .config-disclaimer .bi { color: var(--cfg-accent); font-size: 1.05rem; margin-top: 0.1rem; }
 .config-disclaimer strong { color: var(--cfg-text); }
-.config-data-badge {
-    font-size: 0.75rem;
-    color: var(--cfg-muted);
-    border: 1px solid var(--cfg-border);
-    border-radius: 999px;
-    padding: 0.25rem 0.75rem;
-    display: inline-block;
+/* When prices and the hardware catalog were last refreshed (pricing.json "generated") */
+.config-data-stamp {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.6rem;
+    font-size: 0.85rem;
+    color: var(--cfg-text-2);
     background: var(--cfg-panel-head-bg);
+    border: 1px solid var(--cfg-accent-border);
+    border-left: 3px solid var(--cfg-accent);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.85rem;
 }
-.config-data-badge .bi { color: var(--cfg-accent); }
+.config-data-stamp .bi { color: var(--cfg-accent); font-size: 1rem; margin-right: 0.15rem; }
+.config-data-stamp strong { color: var(--cfg-text); font-weight: 600; }
+.config-data-stamp time { font-weight: 700; white-space: nowrap; }
+.config-data-stamp-sub {
+    color: var(--cfg-muted);
+    font-size: 0.78rem;
+    border-left: 1px solid var(--cfg-border-2);
+    padding-left: 0.6rem;
+}
+@media (max-width: 767.98px) {
+    /* Stamp wraps here: the sub-line starts its own row, so drop the divider */
+    .config-data-stamp-sub { border-left: 0; padding-left: 0; }
+}
 
 .config-section {
     background: var(--mr-sidebar-bg);
@@ -302,6 +319,9 @@
     transition: opacity 0.15s;
 }
 .price-big.updating { opacity: 0.35; }
+.price-asof { color: var(--cfg-muted); font-size: 0.74rem; margin-top: 0.15rem; }
+.price-asof .bi { color: var(--cfg-accent); }
+.price-asof time { color: var(--cfg-text-2); font-weight: 600; white-space: nowrap; }
 .power-line {
     color: var(--cfg-text);
     font-size: 1.05rem;
