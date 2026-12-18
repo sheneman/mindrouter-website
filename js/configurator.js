@@ -47,8 +47,8 @@
     ];
 
     const PRESETS = {
-        lab:      { budget: 9000,   users: 25,   chat: 5,   api: 5000,    tokens: 300,   retention: 90,  modelIntel: 51 },
-        dept:     { budget: 90000,  users: 500,  chat: 60,  api: 250000,  tokens: 3000,  retention: 365, modelIntel: 65 },
+        lab:      { budget: 12000,  users: 25,   chat: 5,   api: 5000,    tokens: 300,   retention: 90,  modelIntel: 51 },
+        dept:     { budget: 100000, users: 500,  chat: 60,  api: 250000,  tokens: 3000,  retention: 365, modelIntel: 65 },
         campus:   { budget: 700000, users: 5000, chat: 400, api: 2000000, tokens: 15000, retention: 1095, modelIntel: 89 },
         frontier: { budget: 1500000, users: 2000, chat: 150, api: 1000000, tokens: 10000, retention: 2555, modelIntel: 100 },
     };

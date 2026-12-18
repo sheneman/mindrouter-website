@@ -1,7 +1,7 @@
 {
   "_comment": "Pricing & capability database for the MindRouter Cluster Configurator. Machine-refreshed (see tools/update-pricing.md). All prices USD street-price ranges [low, high], compiled from vendor/reseller listings via live web research. VRAM figures are weights-only unless noted. Perf figures are aggregate batched decode tok/s per GPU on vLLM/SGLang/TRT-LLM-class stacks at interactive SLAs (conservative ends of published benchmarks).",
-  "generated": "2026-07-18",
-  "generated_by": "Live web research: NVIDIA/Supermicro/Thinkmate/WiredZone/AVADirect/Exxact listings; InferenceMAX, MLPerf, LMSYS, DatabaseMart, CloudRift benchmarks; Artificial Analysis Intelligence Index (Jul 2026 snapshot) for model scores.",
+  "generated": "2026-12-17",
+  "generated_by": "Dec 2026 hardware price refresh: live web research across vendor and reseller listings (Supermicro eStore, WiredZone, Exxact, AVADirect, SabrePC, Bizon, Gatewell, Central Computer, CDW, NVIDIA Marketplace, MikroTik, Colfax), with each category re-checked by an independent adversarial verifier. Model classes, scores and throughput are unchanged from the Jul 2026 snapshot (InferenceMAX, MLPerf, LMSYS, DatabaseMart, CloudRift benchmarks; Artificial Analysis Intelligence Index).",
   "currency": "USD",
 
   "assumptions": {
@@ -34,29 +34,29 @@
       "label": "RTX Pro 6000 Blackwell (Server) 96 GB",
       "vram_gb": 96,
       "tdp_w": 600,
-      "price": [11500, 15000],
-      "notes": "GDDR7-shortage pricing (launched at $8,565; NVIDIA marketplace $13,250 Jul 2026). Passive server card, 400-600 W configurable"
+      "price": [15000, 19500],
+      "notes": "GDDR7-shortage pricing: US resellers list the passive Server Edition from ~$15,000 (in stock) to ~$19,500 as of Dec 2026, after NVIDIA raised the Workstation Edition list price to $16,000 in Aug 2026 (launched at $8,565). Up to 600 W configurable; 450 W-capped OEM variants exist"
     },
     "h200nvl": {
       "label": "H200 NVL 141 GB",
       "vram_gb": 141,
       "tdp_w": 600,
-      "price": [30000, 36000],
-      "notes": "PCIe dual-slot, HBM3e 4.8 TB/s; the 141 GB option for standard Supermicro PCIe chassis"
+      "price": [31000, 37500],
+      "notes": "PCIe dual-slot, HBM3e 4.8 TB/s; the 141 GB option for standard Supermicro PCIe chassis. Dec 2026 US resellers list ~$31k-$37.5k but most are backordered (CDW 4-6+ wk); in-stock cards from brokers run $43k-$54k"
     },
     "b200": {
       "label": "B200 SXM 180 GB",
       "vram_gb": 180,
       "tdp_w": 1000,
       "price": [35000, 50000],
-      "notes": "Shipping HGX B200 is 180 GB/GPU (1.4 TB per 8-GPU node); sold as systems, per-GPU price is OEM-quote derived"
+      "notes": "Shipping HGX B200 is 180 GB/GPU (1.4 TB per 8-GPU node); GPUs ship only on the baseboard. Dec 2026 baseboard quotes (~$270k-$282k) imply ~$34k-$35k per GPU; configured systems imply ~$37k-$50k"
     },
     "b300": {
       "label": "B300 (Blackwell Ultra) SXM 288 GB",
       "vram_gb": 288,
       "tdp_w": 1100,
-      "price": [40000, 55000],
-      "notes": "288 GB HBM3e (~270 GB usable), 2.3 TB per 8-GPU node; ~1,100 W in HGX air-cooled configs (1,400 W in NVL72 liquid)"
+      "price": [45000, 60000],
+      "notes": "288 GB HBM3e (~270 GB usable), 2.3 TB per 8-GPU node; ~1,100 W in HGX air-cooled configs (1,400 W in NVL72 liquid). Dec 2026 baseboard quotes ($434k-$454k) imply ~$54k-$57k per GPU; the cheapest configured nodes imply ~$45k-$50k"
     }
   },
 
@@ -71,11 +71,11 @@
       "max_gpus": 1,
       "units_max": 4,
       "tp_units_max": 2,
-      "unit_price": [2999, 4699],
+      "unit_price": [5800, 8500],
       "platform_w": 0,
       "rack_u": 0,
       "cooling": "air",
-      "notes": "DGX Spark Founders $4,699 (MSRP raised +18% Feb 2026, DRAM shortage); partner GB10 boxes (MSI EdgeXpert, ASUS Ascent GX10) from ~$2,999. Two units pair over 200G ConnectX QSFP; 3+ units cluster via QSFP switch per NVIDIA's Spark Stacking playbooks"
+      "notes": "128 GB units, Dec 2026: DGX Spark Founders Edition $6,950 on NVIDIA Marketplace since Oct 2026 (was $4,699; $3,999 at launch); partner GB10 boxes from ~$5,850-$6,000 (Lenovo PGX, ASUS GX10, Acer GN100; often backordered) to $8,499 (MSI EdgeXpert 4 TB). The newer 64 GB GB10 units (from $4,999) are not modeled. Two units pair over one 200G QSFP112 DAC; larger clusters are priced with a 200G switch (MikroTik CRS804/CRS812, the models NVIDIA's multi-Spark playbook names)"
     },
     {
       "id": "sm2u-rtx",
@@ -85,53 +85,54 @@
       "class": "pcie",
       "gpu": "rtx6000pro",
       "max_gpus": 4,
-      "base_price": [10000, 16000],
+      "base_price": [30000, 44000],
       "platform_w": 650,
       "rack_u": 2,
       "cooling": "air",
-      "notes": "Barebone $4,760 (WiredZone Jul 2026); base price is configured without GPUs (1x Xeon 6700P, 512 GB DDR5, NVMe)"
+      "notes": "Base price is configured without GPUs (Dec 2026): barebone $4,699 (WiredZone) + 1x 32-core Xeon 6700P, 512 GB DDR5 (8x 64 GB RDIMM at ~$2.3k-$2.9k each, now the largest cost), 2x 3.84 TB NVMe, 25 GbE. Supermicro's ready-to-ship SYS-212GB-FNR-01-G2 sells for $65k-$73k with 2 RTX PRO 6000 SE, ~$36k-$44k without them"
     },
     {
       "id": "sm4u-rtx",
       "label": "Supermicro 4U/5U GPU server + RTX Pro 6000 Blackwell",
       "vendor": "Supermicro",
-      "sku": "AS-4125GS-TNRT2 / SYS-522GA-NRT (8x double-width)",
+      "sku": "SYS-422GA-NRT / AS-5126GS-TNRT (8x double-width)",
       "class": "pcie",
       "gpu": "rtx6000pro",
       "max_gpus": 8,
-      "base_price": [25000, 45000],
+      "base_price": [50000, 100000],
       "platform_w": 1200,
       "rack_u": 4,
       "cooling": "air",
-      "notes": "Barebones $11.5k-$25k; base price is configured without GPUs (dual EPYC/Xeon, 768 GB-1.5 TB DDR5)"
+      "notes": "Base price is configured without GPUs (Dec 2026): 2x EPYC 9005 or Xeon 6900P, 768 GB-1.5 TB DDR5 (~$1.9k-$2.9k per 64 GB RDIMM), 2x 3.84 TB NVMe, 25/100 GbE; barebones $9.6k-$28k (WiredZone). Supermicro's ready-to-ship AS-5126GS-TNRT-01-G2 (2x EPYC 9355, 1.5 TB) is $108k-$113k with 2 GPUs, ~$79k-$84k without"
     },
     {
       "id": "sm4u-h200",
       "label": "Supermicro 4U/5U GPU server + H200 NVL",
       "vendor": "Supermicro",
-      "sku": "AS-4125GS-TNRT2 / SYS-522GA-NRT (8x double-width)",
+      "sku": "SYS-422GA-NRT / AS-5126GS-TNRT (8x double-width)",
       "class": "pcie",
       "gpu": "h200nvl",
       "max_gpus": 8,
-      "base_price": [25000, 45000],
+      "base_price": [50000, 100000],
       "platform_w": 1200,
       "rack_u": 4,
-      "cooling": "air"
+      "cooling": "air",
+      "notes": "Same chassis and configuration as the RTX Pro 6000 build; both list the H200 NVL (the older AS-4125GS-TNRT2 no longer does). Excludes optional 4-way NVLink bridges (~$0.7k-$1.5k each, two per 8 GPUs)"
     },
     {
       "id": "hgx-b200",
       "label": "Supermicro HGX B200 8-GPU",
       "vendor": "Supermicro",
-      "sku": "SYS-A22GA-NBRT (10U)",
+      "sku": "SYS-A22GA-NBRT / AS-A126GS-TNBR (10U)",
       "class": "hgx",
       "gpu": "b200",
       "max_gpus": 8,
       "fixed_gpus": 8,
-      "system_price": [330000, 500000],
+      "system_price": [400000, 550000],
       "platform_w": 3000,
       "rack_u": 10,
       "cooling": "air",
-      "notes": "Full system with 8x B200 (1.4 TB HBM3e). Street $330k-$500k; DGX B200 anchors the floor at ~$280k-$320k. 8-16 wk lead times"
+      "notes": "Full system with 8x B200 (1.4 TB HBM3e). Dec 2026 US prices run ~$395k-$430k (Petronella, Exxact) through $456k-$497k (Supermicro eStore AS-A126GS-TNBR from $455,927; Gatewell, Bizon) to ~$550k fully loaded; DGX B200 is ~$550k-$562k with 3-yr support. 6-12 wk lead times"
     },
     {
       "id": "hgx-b300-lc",
@@ -142,11 +143,11 @@
       "gpu": "b300",
       "max_gpus": 8,
       "fixed_gpus": 8,
-      "system_price": [400000, 600000],
+      "system_price": [490000, 660000],
       "platform_w": 2000,
       "rack_u": 4,
       "cooling": "liquid",
-      "notes": "Quote-only; estimated from the verified air-cooled sibling. Requires rack CDU / facility water (not included)"
+      "notes": "No public per-node price: Supermicro sells it only with a complete rack and onsite service. Estimated from the air-cooled sibling (Dec 2026) plus a modest DLC premium; requires rack CDU / facility water (not included)"
     },
     {
       "id": "hgx-b300-air",
@@ -157,11 +158,11 @@
       "gpu": "b300",
       "max_gpus": 8,
       "fixed_gpus": 8,
-      "system_price": [420000, 550000],
+      "system_price": [490000, 630000],
       "platform_w": 3000,
       "rack_u": 8,
       "cooling": "air",
-      "notes": "Verified configured quotes $420k (TurboMaxGPU) to $504k (AVADirect configurator); scalper ceilings to $760k excluded"
+      "notes": "Dec 2026 configured US prices: ~$486k-$500k (Petronella, Bizon), ~$523k-$540k for 2 TB builds (Exxact, SabrePC, AVADirect), up to $615k-$626k (AVADirect, Gatewell); Supermicro eStore starts SYS-822GS-NB3RT at $567k (up from ~$537k in Sep). OEM-direct quotes (Lenovo $786k) excluded; 9-30 wk lead times"
     }
   ],
 
@@ -274,23 +275,25 @@
   },
 
   "storage": {
-    "usd_per_tb": [350, 550],
-    "_storage_note": "2026 NAND crisis pricing: enterprise 15-30TB U.2/E1.S NVMe at ~$370-650/TB street, ~4x year-ago levels",
+    "usd_per_tb": [400, 700],
+    "_storage_note": "Dec 2026 street for new 15.36/30.72 TB enterprise NVMe: ~$400-560/TB QLC (Solidigm D5-P5336/P5430), ~$560-715/TB mainstream TLC (Samsung PM9A3/PM9D3a, Solidigm D7-P5520); Gen5 TLC ~$780-880/TB. Prices peaked in Q3 2026 and were down 5-15% by late Nov",
     "bytes_per_request": 15000,
     "base_tb": 2,
     "chat_requests_per_user_week": 50
   },
 
   "network": {
-    "small_switch": [800, 2500],
-    "dac_link": [100, 400],
-    "qsfp_switch": [3000, 8000],
-    "dc_switch": [8000, 25000]
+    "_network_note": "Dec 2026. small_switch: 10/25 GbE, MikroTik CRS504/CRS510/CRS518 ($799-$1,595) to enterprise 24-port 25G L3 (~$4.4k-$5.4k). dac_link: one 200G QSFP112 DAC for two Sparks. qsfp_switch: MikroTik CRS804/CRS812 200G switch ($1.1k-$1.3k) plus breakout/DAC cabling. dc_switch: one 400G fabric switch, 32x400G white-box (~$16k) to NVIDIA Quantum-2/SN4700 (~$30k-$38k); fabric optics and cables are not included",
+    "small_switch": [800, 5000],
+    "dac_link": [100, 300],
+    "qsfp_switch": [1500, 2500],
+    "dc_switch": [16000, 40000]
   },
 
   "mgmt_node": {
     "label": "1U MindRouter head node",
-    "price": [2500, 4500],
-    "power_w": 150
+    "price": [6000, 12000],
+    "power_w": 150,
+    "_note": "Dec 2026: configured 1U single-socket node (EPYC 4004/9005 or Xeon 6, 64-128 GB DDR5, 2x NVMe, 10/25 GbE). Supermicro ready-to-ship 1Us run $4.7k-$5.5k with 32 GB (AS-1015A-MT-01-G2) and ~$10.3k with 64 GB RDIMM (AS-1115CS-TNR-02-G2)"
   }
 }

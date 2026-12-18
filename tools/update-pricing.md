@@ -57,5 +57,10 @@ Rules:
 - Sanity-check the configurator still behaves: serve the site
   (`python -m http.server 8080`) and confirm `configurator.html` loads without console
   errors and shows a price for the default state.
+- Check the presets (`PRESETS` in `js/configurator.js`: Starter Lab, Department, Campus,
+  Frontier). Each preset's budget should still cover the high end of its estimated price;
+  if new prices push an estimate above its preset's budget, raise that budget to a round
+  figure just above the estimate (staying under 1.35x the estimate, the point where the page
+  starts suggesting a bigger model) and list the change in the PR.
 - Commit on a branch `pricing-refresh-YYYY-MM` and open a PR summarizing every number
   that changed and its sources. Do not push to main directly.
